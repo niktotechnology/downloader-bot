@@ -1,0 +1,17 @@
+services:
+  yt-dlp-telegram-bot:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    # image: yamixst/yt-dlp-telegram-bot:latest
+    image: yt-dlp-telegram-bot:latest
+    container_name: yt-dlp-telegram-bot
+    restart: unless-stopped
+    # user: $YTDLTG_UID:$YTDLTG_GID
+    environment:
+      - YTDLTG_DL_URL=${YTDLTG_DL_URL:-}
+      - YTDLTG_DL_DIR=/dl
+    volumes:
+      - ./downloads:/downloads
+      - ./dl:/dl
+      - ./config.toml:/app/config.toml:ro
